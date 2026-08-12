@@ -1,0 +1,52 @@
+[package]
+name = "transform-app"
+version = "0.1.0"
+description = "Fast, local office utilities (photo and PDF tools)"
+authors = ["you"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "transform_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "tiff", "bmp", "gif"] }
+resvg = "0.45"
+usvg = "0.45"
+tiny-skia = "0.11"
+oxipng = { version = "9", default-features = false, features = ["parallel", "zopfli"] }
+little_exif = "0.6"
+lopdf = "0.36"
+qrcode = { version = "0.14", default-features = false }
+csv = "1"
+calamine = "0.26"
+rust_xlsxwriter = "0.79"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-vision = "0.3"
+objc2-core-image = "0.3"
+objc2-core-graphics = "0.3"
+objc2-core-video = "0.3"
+
+# Optimize image/codec dependencies even in dev builds so batch processing stays fast
+# while keeping incremental rebuilds of our own code quick.
+[profile.dev.package."*"]
+opt-level = 3

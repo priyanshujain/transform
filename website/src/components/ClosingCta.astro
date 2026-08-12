@@ -1,0 +1,37 @@
+---
+import DownloadButtons from "./DownloadButtons.astro";
+---
+
+<section class="section cta">
+  <div class="container cta__inner">
+    <h2>Free, fast, and all on your Mac.</h2>
+    <p class="lede">
+      Download Transform, drop in a photo or a stack of PDFs, and get the everyday tools you
+      actually need. No subscription, no cloud, no account.
+    </p>
+    <div class="cta__btns">
+      <DownloadButtons large />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    background:
+      radial-gradient(120% 120% at 50% 120%, var(--accent-wash) 0%, transparent 58%),
+      var(--shell);
+  }
+  .cta__inner {
+    max-width: 640px;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .cta .lede {
+    margin: 18px auto 0;
+  }
+  .cta__btns {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+  }
+</style>

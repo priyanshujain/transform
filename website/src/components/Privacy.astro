@@ -1,0 +1,153 @@
+---
+---
+
+<section class="section privacy" id="privacy">
+  <div class="container privacy__grid">
+    <div class="privacy__copy">
+      <p class="eyebrow">Yours, on-device</p>
+      <h2>Nothing leaves your Mac.</h2>
+      <p class="lede">
+        Every tool runs right on your machine. Your photos and PDFs are read, edited, and saved on
+        your own disk, never uploaded, never copied to a server, never seen by us. There is no
+        account to create and no telemetry phoning home.
+      </p>
+      <ul class="privacy__points">
+        <li>No cloud upload, ever</li>
+        <li>No account, no sign-in, no email</li>
+        <li>No telemetry or analytics</li>
+        <li>Works the same with the internet off</li>
+      </ul>
+    </div>
+
+    <div class="own">
+      <div class="own__card own__card--device">
+        <span class="own__tag">On your Mac</span>
+        <ul>
+          <li>Your photos &amp; PDFs</li>
+          <li>Convert &amp; grayscale</li>
+          <li>Resize, compress &amp; crop</li>
+          <li>Combine PDFs</li>
+        </ul>
+        <p class="own__foot">Everything Transform does, it does right here.</p>
+      </div>
+      <div class="own__card own__card--cloud">
+        <span class="own__tag">Off your Mac</span>
+        <p class="own__cloudbig">Nothing</p>
+        <p class="own__cloudcopy">
+          No servers, no accounts, no uploads. There is simply nothing to send away.
+        </p>
+        <p class="own__foot">Private by design, not by setting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .privacy__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  .privacy__points {
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .privacy__points li {
+    position: relative;
+    padding-left: 30px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .privacy__points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--accent-wash);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151515' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 12px;
+  }
+  :root[data-theme="dark"] .privacy__points li::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f3f3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  }
+
+  .own {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .own__card {
+    border-radius: var(--r-lg);
+    padding: 22px 20px;
+    border: 1px solid var(--line);
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    box-shadow: var(--shadow-page);
+  }
+  .own__card--cloud {
+    background: transparent;
+    box-shadow: none;
+    border-style: dashed;
+  }
+  .own__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 650;
+    color: var(--ink-faint);
+  }
+  .own__card--device ul {
+    list-style: none;
+    margin: 16px 0 auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-weight: 550;
+  }
+  .own__card--device li {
+    padding: 8px 12px;
+    background: var(--accent-wash);
+    border-radius: var(--r-sm);
+    font-size: 0.92rem;
+  }
+  .own__cloudbig {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 2.2rem;
+    color: var(--accent);
+    margin: 18px 0 0;
+  }
+  .own__cloudcopy {
+    margin: 10px 0 auto;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .own__foot {
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+    margin-top: 14px;
+  }
+
+  @media (max-width: 860px) {
+    .privacy__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

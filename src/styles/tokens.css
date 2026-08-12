@@ -1,0 +1,97 @@
+:root {
+  --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --r-xs: 7px;
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-pill: 24px;
+
+  --sidebar-w: 240px;
+  --topbar-h: 44px;
+
+  --t-1: 11px;
+  --t-2: 12px;
+  --t-3: 13px;
+  --t-4: 15px;
+  --t-5: 18px;
+
+  /* Facet accents, color-code tool categories (stable across themes) */
+  --facet-teal: #03cbbc;
+  --facet-violet: #555dff;
+  --facet-blue: #4389e6;
+  --facet-coral: #64748b;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root,
+:root[data-theme="light"] {
+  --canvas: #f5f5f5;
+  --surface: #ffffff;
+  --surface-sunk: #efeff0;
+  --sidebar-bg: #ededef;
+
+  --ink: #212123;
+  --ink-soft: #6e6e73;
+  --ink-faint: #9b9ba1;
+
+  --line: #e4e4e6;
+  --line-strong: #d6d6d9;
+
+  --accent: #151515;
+  --accent-strong: #000000;
+  --accent-wash: rgba(21, 21, 23, 0.08);
+  --accent-line: rgba(21, 21, 23, 0.28);
+  --on-accent: #ffffff;
+
+  --primary: #151515;
+  --primary-hover: #000000;
+  --on-primary: #fafafa;
+
+  --selection: rgba(21, 21, 23, 0.12);
+  --glass: rgba(245, 245, 245, 0.78);
+
+  --danger: #d4452f;
+  --danger-wash: rgba(212, 69, 47, 0.1);
+
+  --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.06);
+  --shadow-lift: 0 2px 6px rgba(20, 20, 20, 0.06), 0 18px 42px rgba(20, 20, 20, 0.12);
+  --shadow-pop: 0 12px 40px rgba(20, 20, 20, 0.18);
+}
+
+:root[data-theme="dark"] {
+  --canvas: #161618;
+  --surface: #232325;
+  --surface-sunk: #1c1c1e;
+  --sidebar-bg: #1b1b1d;
+
+  --ink: #f5f5f5;
+  --ink-soft: #a4a4ab;
+  --ink-faint: #6f6f77;
+
+  --line: #2e2e31;
+  --line-strong: #3a3a3e;
+
+  --accent: #f3f3f3;
+  --accent-strong: #ffffff;
+  --accent-wash: rgba(243, 243, 243, 0.14);
+  --accent-line: rgba(243, 243, 243, 0.32);
+  --on-accent: #161618;
+
+  --primary: #f3f3f3;
+  --primary-hover: #ffffff;
+  --on-primary: #161618;
+
+  --selection: rgba(243, 243, 243, 0.22);
+  --glass: rgba(22, 22, 24, 0.82);
+
+  --danger: #f0816e;
+  --danger-wash: rgba(240, 129, 110, 0.15);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.45), 0 18px 42px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.6);
+}

@@ -1,0 +1,55 @@
+---
+import { site } from "../data/site";
+import { getRelease } from "../data/release";
+
+interface Props {
+  large?: boolean;
+}
+const { large = false } = Astro.props;
+const release = await getRelease();
+---
+
+<div class="dl">
+  <a
+    class:list={["btn", { "btn--lg": large }]}
+    href={release.urls.mac}
+    data-download
+    data-download-os="mac"
+    rel="noopener"
+    download
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+    <span data-dl-label>Download for macOS</span>
+  </a>
+
+  <p class="dl__soon">
+    <img class="dl__mac" src="/logos/macos.svg" alt="" width="14" height="14" />
+    macOS 12+ · Windows &amp; Linux coming soon
+  </p>
+</div>
+
+<style>
+  .dl {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .dl__soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.84rem;
+    color: var(--ink-faint);
+  }
+  .dl__mac {
+    width: 14px;
+    height: 14px;
+    opacity: 0.55;
+  }
+  :root[data-theme="dark"] .dl__mac {
+    filter: invert(1);
+  }
+</style>

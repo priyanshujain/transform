@@ -1,0 +1,83 @@
+---
+import { tools } from "../data/site";
+---
+
+<section class="section features" id="features">
+  <div class="container">
+    <header class="block-head">
+      <p class="eyebrow">Five focused tools</p>
+      <h2>The everyday 20% of Adobe, minus the subscription.</h2>
+      <p class="lede">
+        Most photo and PDF chores need just a handful of tools. Transform keeps the ones you reach
+        for again and again, and makes each one a single, obvious click.
+      </p>
+    </header>
+
+    <div class="grid">
+      {
+        tools.map((t) => (
+          <article class="card feat">
+            <span class="feat__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d={t.icon} />
+              </svg>
+            </span>
+            <h3>{t.title}</h3>
+            <p>{t.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .block-head {
+    max-width: 660px;
+    margin-bottom: clamp(36px, 5vw, 56px);
+  }
+  .block-head .lede {
+    margin-top: 18px;
+    max-width: 58ch;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .feat {
+    padding: 26px 24px 28px;
+  }
+  .feat__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--r-md);
+    background: var(--accent-wash);
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .feat__icon svg {
+    width: 21px;
+    height: 21px;
+  }
+  .feat h3 {
+    margin-bottom: 9px;
+  }
+  .feat p {
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+  }
+  @media (max-width: 880px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
