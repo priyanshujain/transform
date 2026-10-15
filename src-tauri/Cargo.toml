@@ -50,3 +50,6 @@ objc2-core-video = "0.3"
 # while keeping incremental rebuilds of our own code quick.
 [profile.dev.package."*"]
 opt-level = 3
+
+[profile.release.build-override]
+strip = false
