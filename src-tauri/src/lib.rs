@@ -1,6 +1,7 @@
 mod files;
 mod heic;
 mod image_ops;
+mod packaging;
 mod pdf;
 mod qr;
 mod sheets;
@@ -72,6 +73,7 @@ pub fn run() {
 
     builder
         .invoke_handler(tauri::generate_handler![
+            packaging::packaged_by,
             image_ops::image_info,
             image_ops::make_preview,
             image_ops::prepare_image,
