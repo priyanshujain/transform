@@ -1,6 +1,6 @@
 [package]
 name = "transform-app"
-version = "0.1.0"
+version = "0.1.1"
 description = "Fast, local office utilities (photo and PDF tools)"
 authors = ["you"]
 edition = "2021"
